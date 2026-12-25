@@ -166,4 +166,5 @@ footer{padding-bottom:120px}
 .scenes figure:first-child{grid-column:1/-1}
 .scenes img{aspect-ratio:16/9;object-fit:cover}
 .plants img{aspect-ratio:4/5}
+.clip.clip{max-width:1024px;margin:0}
 @media(max-width:700px){.top .fan-note{order:-3;align-self:flex-start}.scenes figure:first-child{grid-column:auto}}
