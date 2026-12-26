@@ -113,6 +113,7 @@ article .top{display:flex;flex-direction:column;padding-top:28px}
 .top .wide figcaption,.top .m-lead figcaption{padding-inline:var(--pad)}
 .m-lead img{aspect-ratio:4/3;object-fit:cover}
 .m-lead.fit img{object-fit:contain;background:#f7f5ef}
+.m-lead.full img{aspect-ratio:auto}
 .m-hide.m-hide{display:none}
 article .lead{margin-top:14px;font-size:17px}
 article dl{gap:6px 0;margin-top:22px;padding-top:16px;font-size:15px;line-height:1.6}
