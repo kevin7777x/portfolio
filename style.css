@@ -197,3 +197,4 @@ footer{padding-bottom:120px}
 /* hero title as live text (was baked into the cover picture) */
 .ttl{position:absolute;left:4.8%;top:20.6%;margin:0;font-size:min(8.3vw,160px);font-weight:900;line-height:1;letter-spacing:.02em}
 @media(min-width:561px){.ttl span{display:inline}}
+@media(min-width:701px){.site.site{grid-template-columns:1.391fr .906fr}}
