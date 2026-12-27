@@ -56,3 +56,8 @@ if(bar){let last=scrollY,run=0;const sync=()=>{const d=scrollY-last;run=Math.sig
   if(scrollY<160||run<-12)bar.classList.add('show');else if(run>24)bar.classList.remove('show');last=scrollY};
   addEventListener('scroll',sync,{passive:true});sync()}
 requestAnimationFrame(()=>document.documentElement.classList.add('ready'));
+// ---- booth plan: swap the picture for the draggable 3D model on tap
+document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
+  const f=b.closest('figure'),i=document.createElement('iframe');
+  i.src=b.dataset.src;i.title='Steward AI 展桌 3D 模型，可拖曳旋轉';i.className='m3d-frame';i.loading='lazy';
+  (f.querySelector('.zoom')||f.querySelector('img')).replaceWith(i);b.remove();i.focus()}));
