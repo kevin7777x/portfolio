@@ -14,6 +14,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="../style.css">
+<style>
+.short-film{margin:clamp(1.5rem,5vw,3.5rem) auto;max-width:920px;padding-inline:clamp(1rem,4vw,2rem);box-sizing:border-box}
+.short-film h2,.short-film h3{margin-block:1.1em .45em}
+.short-film p{line-height:1.7}
+.short-film .film-player{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#111}
+.short-film a{text-decoration:underline;text-underline-offset:.2em}
+</style>
 </head>
 <body class="work">
 <a class="skip" href="#main">跳到內容</a>
@@ -22,8 +29,17 @@
 <nav class="crumb" aria-label="位置"><a href="../#short-films">← 回作品集</a><span>自創短片</span></nav>
 <article><div class="top">
 <h1>自創短片</h1>
-<p class="lead">品牌影像、AI 廣告與 Blender 3D。短片作品整理中。</p>
+<p class="lead">品牌影像、AI 廣告與 Blender 3D 短片。</p>
 </div></article>
+<section class="short-film" aria-labelledby="blender-broll">
+<h2 id="blender-broll">街頭追車｜Blender 3D B-roll</h2>
+<p>個人創作練習 · 20 秒 · 原生 1080p／60 fps</p>
+<iframe class="film-player" src="https://drive.google.com/file/d/1s41p5OxkEOb3mvJDnRi4XuLcbcnqgodZ/preview" title="播放街頭追車 Blender 3D 短片" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<p><a href="https://drive.google.com/file/d/1s41p5OxkEOb3mvJDnRi4XuLcbcnqgodZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">在 Google Drive 開啟影片（另開視窗）</a></p>
+<h3>製作分工</h3>
+<p><strong>林柏穎：</strong>主導街景光線、鏡頭順序與運鏡節奏，並審看、選定成片。</p>
+<p><strong>Codex：</strong>協助撰寫 Blender Python 腳本、設定虛擬攝影機與鏡頭，並執行批次渲染。畫面由 Blender Cycles 逐幀渲染。</p>
+</section>
 </main>
 <script src="../app.js" defer></script>
 </body>
