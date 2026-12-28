@@ -65,7 +65,13 @@ document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
 (()=>{const spots=[...document.querySelectorAll('.tiles a,.next a')].map(a=>({a,img:a.querySelector('img')})).filter(t=>t.img),seat=document.querySelector('.seat');
 if(seat){spots.push({img:seat,seat:seat.querySelector('.plank')});
   // cherry petals drifting down over the park scene
-  for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${(i*37)%100}%;animation-delay:${-(i*.83).toFixed(2)}s;animation-duration:${(6+(i*7)%5).toFixed(1)}s`;seat.append(p)}}if(!spots.length)return;
+  for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${(i*37)%100}%;animation-delay:${-(i*.83).toFixed(2)}s;animation-duration:${(6+(i*7)%5).toFixed(1)}s`;seat.append(p)}}
+const hero=document.querySelector('.hero'),eye=hero&&hero.querySelector('.heroeye'),tall=matchMedia('(max-width:560px)');
+// the cover's metal eye, measured on each cover picture: centre x, centre y, radius, picture width
+const placeEye=()=>{if(!eye)return;const im=hero.querySelector('img'),[cx,cy,r,nw]=tall.matches?[724,1228,156,1170]:[1086,678,108,1920],k=im.clientWidth/nw,a=im.getBoundingClientRect(),z=hero.getBoundingClientRect();
+  eye.style.cssText=`left:${a.left-z.left+(cx-r)*k}px;top:${a.top-z.top+(cy-r)*k}px;width:${2*r*k}px`};
+const top0=eye?{img:hero,hero:1}:null;placeEye();
+if(!spots.length&&!top0)return;
 const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
 b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset=".55" stop-color="#d6d6d6"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient></defs>
 <g class="legs" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"><path class="l1" d="M24 58v14"/><path class="l2" d="M40 58v14"/></g>
@@ -77,27 +83,30 @@ let cur=null,x=0,y=0,anim=0,px=innerWidth/2,busy=0;
 // where the figure stands on a work: its feet on the picture's top edge, near the right corner
 // beside About me it sits down on the park bench, bigger
 const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
+  if(t.hero){const e=eye.getBoundingClientRect();return[e.left+e.width/2+scrollX-w/2,e.top+e.height/2+scrollY-h*.4]}
   if(t.seat){const p=t.seat.getBoundingClientRect();return[p.left+p.width/2+scrollX-w/2,p.top+scrollY-h*.9]}
   return[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
-const show=on=>{b.classList.toggle('sit',on);seat&&seat.classList.toggle('on',on)};
+// on the cover the figure becomes the cover's eye (green, blinking); on About me it sits on the bench
+const show=t=>{const s=!!(t&&t.seat),e=!!(t&&t.hero);b.classList.toggle('sit',s);seat&&seat.classList.toggle('on',s);b.classList.toggle('hide',e);hero&&hero.classList.toggle('eyed',e)};
 const put=(nx,ny)=>{x=nx;y=ny;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
-const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(anim);const[tx,ty]=spot(t);show(false);
-  if(first||calm.matches){put(tx,ty);b.classList.add('on');show(!!t.seat);return}
+const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(anim);const[tx,ty]=spot(t);show(null);
+  if(first||calm.matches){put(tx,ty);b.classList.add('on');show(t);return}
   const sx=x,sy=y,d=Math.hypot(tx-sx,ty-sy),arc=Math.min(170,50+d*.18),dur=Math.min(720,380+d*.35),t0=performance.now();
   b.classList.toggle('left',tx<sx-2);b.classList.remove('land');b.classList.add('jump');
   const f=now=>{const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2,[ex,ey]=spot(t);
     put(sx+(ex-sx)*e,sy+(ey-sy)*e-arc*4*p*(1-p));
-    if(p<1)anim=requestAnimationFrame(f);else{b.classList.remove('jump');b.classList.add('land');setTimeout(()=>b.classList.remove('land'),260);show(!!t.seat)}};
+    if(p<1)anim=requestAnimationFrame(f);else{b.classList.remove('jump');b.classList.add('land');setTimeout(()=>b.classList.remove('land'),260);show(t)}};
   anim=requestAnimationFrame(f)};
 // the work nearest the middle of the screen; the mouse breaks a tie between works on the same row
 const pick=()=>{busy=0;const H=innerHeight;let best=null,bs=1e9;
+  if(top0&&hero.getBoundingClientRect().bottom>H*.6)return jump(top0);
   for(const t of spots){const r=t.img.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)continue;
     const s=Math.abs((r.top+r.bottom)/2-H*.5)+Math.abs((r.left+r.right)/2-px)*.05-(t===cur?40:0);if(s<bs){bs=s;best=t}}
-  if(best)jump(best);else if(!cur)jump(spots[0])};
+  if(best)jump(best);else if(!cur&&spots[0])jump(spots[0])};
 const soon=()=>{if(!busy)busy=requestAnimationFrame(pick)};
 addEventListener('scroll',soon,{passive:true});
-addEventListener('resize',()=>{if(cur&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)}soon()});
+addEventListener('resize',()=>{placeEye();if(cur&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)}soon()});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')px=e.clientX},{passive:true});
 spots.forEach(t=>t.a&&t.a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')jump(t)}));
-addEventListener('load',()=>{if(cur){const[tx,ty]=spot(cur);put(tx,ty)}});
+addEventListener('load',()=>{placeEye();if(cur){const[tx,ty]=spot(cur);put(tx,ty)}});
 pick()})();
