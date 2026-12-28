@@ -62,7 +62,8 @@ document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
   i.src=b.dataset.src;i.title='Steward AI 展桌 3D 模型，可拖曳旋轉';i.className='m3d-frame';i.loading='lazy';
   (f.querySelector('.zoom')||f.querySelector('img')).replaceWith(i);b.remove();i.focus()}));
 // ---- scroll buddy: a little figure that hops onto the top-right corner of the work you scroll to
-(()=>{const spots=[...document.querySelectorAll('.tiles a,.next a')].map(a=>({a,img:a.querySelector('img')})).filter(t=>t.img);if(!spots.length)return;
+(()=>{const spots=[...document.querySelectorAll('.tiles a,.next a')].map(a=>({a,img:a.querySelector('img')})).filter(t=>t.img),seat=document.querySelector('.seat');
+if(seat)spots.push({img:seat,seat:1});if(!spots.length)return;
 const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
 b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset=".55" stop-color="#d6d6d6"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient></defs>
 <g class="legs" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"><path class="l1" d="M24 58v14"/><path class="l2" d="M40 58v14"/></g>
@@ -72,15 +73,18 @@ document.body.append(b);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=null,x=0,y=0,anim=0,px=innerWidth/2,busy=0;
 // where the figure stands on a work: its feet on the picture's top edge, near the right corner
-const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;return[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
+// beside About me it sits down, bigger, in the empty space
+const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
+  return t.seat?[r.left+r.width/2+scrollX-w/2,r.top+r.height*.62+scrollY-h*.9]:[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
+const show=on=>b.classList.toggle('sit',on);
 const put=(nx,ny)=>{x=nx;y=ny;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
-const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(anim);const[tx,ty]=spot(t);
-  if(first||calm.matches){put(tx,ty);b.classList.add('on');return}
+const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(anim);const[tx,ty]=spot(t);show(false);
+  if(first||calm.matches){put(tx,ty);b.classList.add('on');show(!!t.seat);return}
   const sx=x,sy=y,d=Math.hypot(tx-sx,ty-sy),arc=Math.min(170,50+d*.18),dur=Math.min(720,380+d*.35),t0=performance.now();
   b.classList.toggle('left',tx<sx-2);b.classList.remove('land');b.classList.add('jump');
   const f=now=>{const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2,[ex,ey]=spot(t);
     put(sx+(ex-sx)*e,sy+(ey-sy)*e-arc*4*p*(1-p));
-    if(p<1)anim=requestAnimationFrame(f);else{b.classList.remove('jump');b.classList.add('land');setTimeout(()=>b.classList.remove('land'),260)}};
+    if(p<1)anim=requestAnimationFrame(f);else{b.classList.remove('jump');b.classList.add('land');setTimeout(()=>b.classList.remove('land'),260);show(!!t.seat)}};
   anim=requestAnimationFrame(f)};
 // the work nearest the middle of the screen; the mouse breaks a tie between works on the same row
 const pick=()=>{busy=0;const H=innerHeight;let best=null,bs=1e9;
@@ -91,6 +95,6 @@ const soon=()=>{if(!busy)busy=requestAnimationFrame(pick)};
 addEventListener('scroll',soon,{passive:true});
 addEventListener('resize',()=>{if(cur&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)}soon()});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')px=e.clientX},{passive:true});
-spots.forEach(t=>t.a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')jump(t)}));
+spots.forEach(t=>t.a&&t.a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')jump(t)}));
 addEventListener('load',()=>{if(cur){const[tx,ty]=spot(cur);put(tx,ty)}});
 pick()})();
