@@ -212,20 +212,3 @@ footer{padding-bottom:120px}
 .bio p+p{margin-top:1.2em}
 @media(max-width:700px){.about{padding-top:40px}.bio{font-size:17px;line-height:1.9}}
 .about+footer{margin-top:clamp(48px,5vw,96px)}
-
-/* scroll buddy: hops onto the top-right corner of the work you scroll to */
-.buddy{position:absolute;z-index:4;left:0;top:0;width:clamp(40px,3.6vw,60px);pointer-events:none;opacity:0;will-change:transform}
-.buddy.on{opacity:1;transition:opacity .3s}
-.buddy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgb(0 0 0/.6));transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
-.buddy.left svg{scale:-1 1}
-.buddy .l1,.buddy .l2{transform-box:fill-box;transform-origin:50% 0;transition:transform .15s}
-.buddy .eye{transition:transform .2s}
-.buddy.jump svg{animation:none}
-.buddy.jump .l1{transform:rotate(35deg)}
-.buddy.jump .l2{transform:rotate(-35deg)}
-.buddy.jump .eye{transform:translate(3px,2px)}
-.buddy.land svg{animation:land .26s ease-out}
-@keyframes idle{50%{transform:translateY(-2px) scale(1.02,.98)}}
-@keyframes land{30%{transform:scale(1.15,.8)}70%{transform:scale(.95,1.06)}}
-@media(prefers-reduced-motion:reduce){.buddy *{animation:none!important;transition:none!important}}
-@media print{.buddy{display:none}}
