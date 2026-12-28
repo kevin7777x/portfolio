@@ -103,10 +103,13 @@ const pick=()=>{busy=0;const H=innerHeight;let best=null,bs=1e9;
   for(const t of spots){const r=t.img.getBoundingClientRect(),seen=Math.min(r.bottom,H)-Math.max(r.top,0);
     if(!r.width||seen<Math.min(r.height*.6,H*.5))continue; // only a spot that is mostly on screen
     const s=Math.abs((r.top+r.bottom)/2-H*.5)+Math.abs((r.left+r.right)/2-px)*.05-(t===cur?40:0);if(s<bs){bs=s;best=t}}
+  if(best===cur&&best&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)} // keep it in place if the layout moved
   if(best)jump(best);else if(!cur&&spots[0])jump(spots[0])};
 const soon=()=>{if(!busy)busy=requestAnimationFrame(pick)};
 addEventListener('scroll',soon,{passive:true});
-addEventListener('resize',()=>{placeEye();if(cur&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)}soon()});
+const settle=()=>{placeEye();if(cur&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)}soon()};
+addEventListener('resize',()=>requestAnimationFrame(()=>requestAnimationFrame(settle)));
+if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(settle)).observe(document.body);
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')px=e.clientX},{passive:true});
 spots.forEach(t=>t.a&&t.a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')jump(t)}));
 addEventListener('load',()=>{placeEye();if(cur){const[tx,ty]=spot(cur);put(tx,ty)}});
