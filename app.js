@@ -63,7 +63,9 @@ document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
   (f.querySelector('.zoom')||f.querySelector('img')).replaceWith(i);b.remove();i.focus()}));
 // ---- scroll buddy: a little figure that hops onto the top-right corner of the work you scroll to
 (()=>{const spots=[...document.querySelectorAll('.tiles a,.next a')].map(a=>({a,img:a.querySelector('img')})).filter(t=>t.img),seat=document.querySelector('.seat');
-if(seat)spots.push({img:seat,seat:1});if(!spots.length)return;
+if(seat){spots.push({img:seat,seat:seat.querySelector('.plank')});
+  // cherry petals drifting down over the park scene
+  for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${(i*37)%100}%;animation-delay:${-(i*.83).toFixed(2)}s;animation-duration:${(6+(i*7)%5).toFixed(1)}s`;seat.append(p)}}if(!spots.length)return;
 const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
 b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset=".55" stop-color="#d6d6d6"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient></defs>
 <g class="legs" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"><path class="l1" d="M24 58v14"/><path class="l2" d="M40 58v14"/></g>
@@ -73,10 +75,11 @@ document.body.append(b);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=null,x=0,y=0,anim=0,px=innerWidth/2,busy=0;
 // where the figure stands on a work: its feet on the picture's top edge, near the right corner
-// beside About me it sits down, bigger, in the empty space
+// beside About me it sits down on the park bench, bigger
 const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
-  return t.seat?[r.left+r.width/2+scrollX-w/2,r.top+r.height*.62+scrollY-h*.9]:[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
-const show=on=>b.classList.toggle('sit',on);
+  if(t.seat){const p=t.seat.getBoundingClientRect();return[p.left+p.width/2+scrollX-w/2,p.top+scrollY-h*.9]}
+  return[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
+const show=on=>{b.classList.toggle('sit',on);seat&&seat.classList.toggle('on',on)};
 const put=(nx,ny)=>{x=nx;y=ny;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
 const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(anim);const[tx,ty]=spot(t);show(false);
   if(first||calm.matches){put(tx,ty);b.classList.add('on');show(!!t.seat);return}
