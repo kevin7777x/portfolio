@@ -80,12 +80,12 @@ b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="
 document.body.append(b);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=null,x=0,y=0,anim=0,px=innerWidth/2,busy=0;
-// where the figure stands on a work: its feet on the picture's top edge, near the right corner
 // beside About me it sits down on the park bench, bigger
 const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
   if(t.hero){const e=eye.getBoundingClientRect();return[e.left+e.width/2+scrollX-w/2,e.top+e.height/2+scrollY-h*.4]}
   if(t.seat){const p=t.seat.getBoundingClientRect();return[p.left+p.width/2+scrollX-w/2,p.top+scrollY-h*.9]}
-  return[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
+  // it stands inside the picture's top-right corner, so it never covers the text above the cards
+  return[r.right+scrollX-w-8,r.top+scrollY+8]};
 // on the cover the figure becomes the cover's eye (green, blinking); on About me it sits on the bench
 const show=t=>{const s=!!(t&&t.seat),e=!!(t&&t.hero);b.classList.toggle('sit',s);seat&&seat.classList.toggle('on',s);b.classList.toggle('hide',e);hero&&hero.classList.toggle('eyed',e)};
 const put=(nx,ny)=>{x=nx;y=ny;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
@@ -100,7 +100,8 @@ const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(ani
 // the work nearest the middle of the screen; the mouse breaks a tie between works on the same row
 const pick=()=>{busy=0;const H=innerHeight;let best=null,bs=1e9;
   if(top0&&hero.getBoundingClientRect().bottom>H*.6)return jump(top0);
-  for(const t of spots){const r=t.img.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)continue;
+  for(const t of spots){const r=t.img.getBoundingClientRect(),seen=Math.min(r.bottom,H)-Math.max(r.top,0);
+    if(!r.width||seen<Math.min(r.height*.6,H*.5))continue; // only a spot that is mostly on screen
     const s=Math.abs((r.top+r.bottom)/2-H*.5)+Math.abs((r.left+r.right)/2-px)*.05-(t===cur?40:0);if(s<bs){bs=s;best=t}}
   if(best)jump(best);else if(!cur&&spots[0])jump(spots[0])};
 const soon=()=>{if(!busy)busy=requestAnimationFrame(pick)};
