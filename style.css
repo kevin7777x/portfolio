@@ -216,9 +216,8 @@ footer{padding-bottom:120px}
 /* scroll buddy: hops onto the top-right corner of the work you scroll to */
 .buddy{position:absolute;z-index:4;left:0;top:0;width:clamp(40px,3.6vw,60px);pointer-events:none;opacity:0;will-change:transform}
 .buddy.on{opacity:1;transition:opacity .3s}
-.buddy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgb(0 0 0/.6));transform-origin:50% 90%;animation:idle 2.6s ease-in-out infinite}
-.buddy svg{scale:calc(var(--fx,1)*var(--k,1)) var(--k,1);transition:scale .35s}
-.buddy.left{--fx:-1}
+.buddy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgb(0 0 0/.6));transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
+.buddy.left svg{scale:-1 1}
 .buddy .l1,.buddy .l2{transform-box:fill-box;transform-origin:50% 0;transition:transform .15s}
 .buddy .eye{transition:transform .2s}
 .buddy.jump svg{animation:none}
@@ -228,30 +227,5 @@ footer{padding-bottom:120px}
 .buddy.land svg{animation:land .26s ease-out}
 @keyframes idle{50%{transform:translateY(-2px) scale(1.02,.98)}}
 @keyframes land{30%{transform:scale(1.15,.8)}70%{transform:scale(.95,1.06)}}
-/* About me: a park scene beside the bio, where the figure sits on the bench, bigger */
-.aboutwrap{display:grid;grid-template-columns:minmax(0,35em) minmax(0,1fr);gap:clamp(24px,4vw,80px)}
-.seat{position:relative;min-height:460px;overflow:hidden}
-.park{position:absolute;inset:0;width:100%;height:100%;opacity:.18;transition:opacity .8s}
-.seat.on .park{opacity:1}
-.rays{animation:shine 6s ease-in-out infinite}
-@keyframes shine{50%{opacity:.55}}
-.petal{position:absolute;top:-12px;width:9px;height:6px;border-radius:60% 0 60% 0;background:#f9c3d2;opacity:0;visibility:hidden;animation:fall 7s linear infinite;animation-play-state:paused}
-.seat.on .petal{visibility:visible;animation-play-state:running}
-@keyframes fall{0%{top:-12px;opacity:0;transform:translateX(0) rotate(0)}8%{opacity:.9}25%{transform:translateX(18px) rotate(90deg)}50%{transform:translateX(-10px) rotate(200deg)}75%{transform:translateX(14px) rotate(290deg)}88%{opacity:.9}100%{top:calc(100% - 28px);opacity:0;transform:translateX(-6px) rotate(380deg)}}
-.buddy.sit{--k:3.4;--fx:1}
-.buddy.sit svg{animation:none}
-.buddy.sit .body{transform:translateY(9px);transition:transform .3s}
-.buddy.sit .l1{transform:translateY(9px) rotate(55deg) scale(1,.55)}
-.buddy.sit .l2{transform:translateY(9px) rotate(-55deg) scale(1,.55)}
-.buddy .body{transition:transform .3s}
-@media(max-width:1199px){.aboutwrap{grid-template-columns:1fr;gap:0}.seat{width:100%;max-width:620px;min-height:380px;margin-top:24px}}
-@media(max-width:700px){.seat{min-height:300px}.buddy.sit{--k:3}}
-.buddy.on.hide{opacity:0}
-/* cover: the figure's green eye takes the metal eye's place, and blinks */
-.heroeye{position:absolute;aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .35s}
-.heroeye svg{display:block;width:100%;height:100%}
-.hero.eyed .heroeye{opacity:1}
-.heroeye .iris{animation:blink 4.2s infinite}
-@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.buddy *{animation:none!important;transition:none!important}.rays,.park{animation:none;transition:none}.petal{display:none}.heroeye .iris{animation:none}}
+@media(prefers-reduced-motion:reduce){.buddy *{animation:none!important;transition:none!important}}
 @media print{.buddy{display:none}}
