@@ -61,21 +61,36 @@ document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
   const f=b.closest('figure'),i=document.createElement('iframe');
   i.src=b.dataset.src;i.title='Steward AI 展桌 3D 模型，可拖曳旋轉';i.className='m3d-frame';i.loading='lazy';
   (f.querySelector('.zoom')||f.querySelector('img')).replaceWith(i);b.remove();i.focus()}));
-// ---- scroll buddy: a little figure that follows the page as you scroll (placeholder art for now)
-(()=>{const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
+// ---- scroll buddy: a little figure that hops onto the top-right corner of the work you scroll to (placeholder art for now)
+(()=>{const spots=[...document.querySelectorAll('.tiles a,.next a')].map(a=>({a,img:a.querySelector('img')})).filter(t=>t.img);if(!spots.length)return;
+const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
 b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset=".55" stop-color="#d6d6d6"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient></defs>
 <g class="legs" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"><path class="l1" d="M24 58v14"/><path class="l2" d="M40 58v14"/></g>
 <g class="body"><circle cx="32" cy="34" r="26" fill="url(#bdy)"/><circle cx="32" cy="34" r="26" fill="none" stroke="#fff" stroke-opacity=".35"/>
 <ellipse cx="32" cy="32" rx="14" ry="13" fill="#0b0b0b"/><g class="eye"><circle cx="32" cy="32" r="8" fill="#67f2b8"/><circle cx="32" cy="32" r="3.6" fill="#000"/><circle cx="29.5" cy="29.5" r="1.6" fill="#fff"/></g></g></svg>`;
 document.body.append(b);
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-width:901px)'),bar=document.querySelector('.bar');
-let y=0,goal=0,last=scrollY,idle,raf=0;
-const aim=()=>{const h=b.offsetHeight,m=96,max=document.documentElement.scrollHeight-innerHeight;
-  goal=wide.matches&&!calm.matches?m+(innerHeight-h-m*1.6)*(max>0?scrollY/max:0):0;
-  b.style.setProperty('--lift',bar&&bar.classList.contains('show')?bar.offsetHeight+'px':'0px')};
-const step=()=>{y+=(goal-y)*.14;if(Math.abs(goal-y)<.3)y=goal;b.style.setProperty('--y',y.toFixed(1)+'px');raf=y!==goal?requestAnimationFrame(step):0};
-const go=()=>{aim();if(calm.matches)return;const d=scrollY-last;last=scrollY;
-  if(Math.abs(d)>1){b.classList.add('walk');b.classList.toggle('up',d<0);clearTimeout(idle);idle=setTimeout(()=>b.classList.remove('walk'),180)}
-  if(!raf)raf=requestAnimationFrame(step)};
-addEventListener('scroll',go,{passive:true});addEventListener('resize',go);wide.addEventListener('change',go);calm.addEventListener('change',go);
-aim();y=goal;b.style.setProperty('--y',y+'px')})();
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=null,x=0,y=0,anim=0,px=innerWidth/2,busy=0;
+// where the figure stands on a work: its feet on the picture's top edge, near the right corner
+const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;return[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
+const put=(nx,ny)=>{x=nx;y=ny;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
+const jump=t=>{if(t===cur)return;const first=!cur;cur=t;cancelAnimationFrame(anim);const[tx,ty]=spot(t);
+  if(first||calm.matches){put(tx,ty);b.classList.add('on');return}
+  const sx=x,sy=y,d=Math.hypot(tx-sx,ty-sy),arc=Math.min(170,50+d*.18),dur=Math.min(720,380+d*.35),t0=performance.now();
+  b.classList.toggle('left',tx<sx-2);b.classList.remove('land');b.classList.add('jump');
+  const f=now=>{const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2,[ex,ey]=spot(t);
+    put(sx+(ex-sx)*e,sy+(ey-sy)*e-arc*4*p*(1-p));
+    if(p<1)anim=requestAnimationFrame(f);else{b.classList.remove('jump');b.classList.add('land');setTimeout(()=>b.classList.remove('land'),260)}};
+  anim=requestAnimationFrame(f)};
+// the work nearest the middle of the screen; the mouse breaks a tie between works on the same row
+const pick=()=>{busy=0;const H=innerHeight;let best=null,bs=1e9;
+  for(const t of spots){const r=t.img.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)continue;
+    const s=Math.abs((r.top+r.bottom)/2-H*.5)+Math.abs((r.left+r.right)/2-px)*.05-(t===cur?40:0);if(s<bs){bs=s;best=t}}
+  if(best)jump(best);else if(!cur)jump(spots[0])};
+const soon=()=>{if(!busy)busy=requestAnimationFrame(pick)};
+addEventListener('scroll',soon,{passive:true});
+addEventListener('resize',()=>{if(cur&&!b.classList.contains('jump')){const[tx,ty]=spot(cur);put(tx,ty)}soon()});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')px=e.clientX},{passive:true});
+spots.forEach(t=>t.a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')jump(t)}));
+addEventListener('load',()=>{if(cur){const[tx,ty]=spot(cur);put(tx,ty)}});
+pick()})();
