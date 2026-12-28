@@ -206,10 +206,9 @@ footer{padding-bottom:120px}
 .m3d-frame{display:block;width:100%;aspect-ratio:var(--r);border:0;background:#D9DEE6}
 @media(max-width:700px){.m3d-frame{aspect-ratio:.8}}
 
-/* about me: between the works and the contact footer */
+/* about me: his own bio, between the works and the contact footer */
 .about{margin-top:clamp(56px,7vw,120px);padding-top:48px;border-top:1px solid var(--line)}
-.about .lead{margin-top:20px}
-.about dl{grid-template-columns:repeat(4,1fr)}
-@media(max-width:1000px){.about dl{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.about{padding-top:40px}.about .lead{font-size:18px}.about dl{grid-template-columns:1fr;gap:6px 0;margin-top:24px;padding-top:16px;font-size:15px;line-height:1.6}}
+.bio{max-width:35em;margin-top:24px;font-size:clamp(17px,1.25vw,19px);line-height:1.95}
+.bio p+p{margin-top:1.2em}
+@media(max-width:700px){.about{padding-top:40px}.bio{font-size:17px;line-height:1.9}}
 .about+footer{margin-top:clamp(48px,5vw,96px)}
