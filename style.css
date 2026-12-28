@@ -229,8 +229,8 @@ footer{padding-bottom:120px}
 @keyframes idle{50%{transform:translateY(-2px) scale(1.02,.98)}}
 @keyframes land{30%{transform:scale(1.15,.8)}70%{transform:scale(.95,1.06)}}
 /* About me: a park scene beside the bio, where the figure sits on the bench, bigger */
-.aboutwrap{display:grid;grid-template-columns:minmax(0,35em) minmax(0,1fr);gap:clamp(24px,4vw,80px)}
-.seat{position:relative;min-height:460px;overflow:hidden}
+.aboutwrap{display:grid;grid-template-columns:minmax(0,35em) minmax(320px,1fr);gap:clamp(24px,4vw,80px)}
+.seat{position:relative;width:100%;max-width:760px;aspect-ratio:4/3;align-self:start;justify-self:center;overflow:hidden}
 .park{position:absolute;inset:0;width:100%;height:100%;opacity:.18;transition:opacity .8s}
 .seat.on .park{opacity:1}
 .rays{animation:shine 6s ease-in-out infinite}
@@ -244,8 +244,8 @@ footer{padding-bottom:120px}
 .buddy.sit .l1{transform:translateY(9px) rotate(55deg) scale(1,.55)}
 .buddy.sit .l2{transform:translateY(9px) rotate(-55deg) scale(1,.55)}
 .buddy .body{transition:transform .3s}
-@media(max-width:1199px){.aboutwrap{grid-template-columns:1fr;gap:0}.seat{width:100%;max-width:620px;min-height:380px;margin-top:24px}}
-@media(max-width:700px){.seat{min-height:300px}.buddy.sit{--k:3}}
+@media(max-width:900px){.aboutwrap{grid-template-columns:1fr;gap:0}.seat{max-width:620px;margin-top:24px;justify-self:start}}
+@media(max-width:700px){.has-buddy .works .tiles{margin-top:52px}.buddy.sit{--k:3}}
 .buddy.on.hide{opacity:0}
 /* cover: the figure's green eye takes the metal eye's place, and blinks */
 .heroeye{position:absolute;aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .35s}

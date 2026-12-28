@@ -77,15 +77,15 @@ b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="
 <g class="legs" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"><path class="l1" d="M24 58v14"/><path class="l2" d="M40 58v14"/></g>
 <g class="body"><circle cx="32" cy="34" r="26" fill="url(#bdy)"/><circle cx="32" cy="34" r="26" fill="none" stroke="#fff" stroke-opacity=".35"/>
 <ellipse cx="32" cy="32" rx="14" ry="13" fill="#0b0b0b"/><g class="eye"><circle cx="32" cy="32" r="8" fill="#67f2b8"/><circle cx="32" cy="32" r="3.6" fill="#000"/><circle cx="29.5" cy="29.5" r="1.6" fill="#fff"/></g></g></svg>`;
-document.body.append(b);
+document.body.append(b);document.documentElement.classList.add('has-buddy');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=null,x=0,y=0,anim=0,px=innerWidth/2,busy=0;
 // beside About me it sits down on the park bench, bigger
 const spot=t=>{const r=t.img.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
   if(t.hero){const e=eye.getBoundingClientRect();return[e.left+e.width/2+scrollX-w/2,e.top+e.height/2+scrollY-h*.4]}
   if(t.seat){const p=t.seat.getBoundingClientRect();return[p.left+p.width/2+scrollX-w/2,p.top+scrollY-h*.9]}
-  // it stands inside the picture's top-right corner, so it never covers the text above the cards
-  return[r.right+scrollX-w-8,r.top+scrollY+8]};
+  // it stands on the picture's top-right corner, feet on the top edge
+  return[r.right+scrollX-w*.72,r.top+scrollY-h*.9+2]};
 // on the cover the figure becomes the cover's eye (green, blinking); on About me it sits on the bench
 const show=t=>{const s=!!(t&&t.seat),e=!!(t&&t.hero);b.classList.toggle('sit',s);seat&&seat.classList.toggle('on',s);b.classList.toggle('hide',e);hero&&hero.classList.toggle('eyed',e)};
 const put=(nx,ny)=>{x=nx;y=ny;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
