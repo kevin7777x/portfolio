@@ -61,7 +61,7 @@ document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
   const f=b.closest('figure'),i=document.createElement('iframe');
   i.src=b.dataset.src;i.title='Steward AI 展桌 3D 模型，可拖曳旋轉';i.className='m3d-frame';i.loading='lazy';
   (f.querySelector('.zoom')||f.querySelector('img')).replaceWith(i);b.remove();i.focus()}));
-// ---- scroll buddy: a little figure that hops onto the top-right corner of the work you scroll to (placeholder art for now)
+// ---- scroll buddy: a little figure that hops onto the top-right corner of the work you scroll to
 (()=>{const spots=[...document.querySelectorAll('.tiles a,.next a')].map(a=>({a,img:a.querySelector('img')})).filter(t=>t.img);if(!spots.length)return;
 const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
 b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset=".55" stop-color="#d6d6d6"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient></defs>
