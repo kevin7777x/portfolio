@@ -212,3 +212,20 @@ footer{padding-bottom:120px}
 .bio p+p{margin-top:1.2em}
 @media(max-width:700px){.about{padding-top:40px}.bio{font-size:17px;line-height:1.9}}
 .about+footer{margin-top:clamp(48px,5vw,96px)}
+
+/* scroll buddy: follows down the right margin on wide screens, peeks from the corner on phones */
+.buddy{--s:clamp(44px,calc(var(--pad) - 14px),72px);position:fixed;z-index:4;top:0;right:calc((var(--pad) - var(--s))/2);width:var(--s);pointer-events:none;transform:translateY(var(--y,96px));will-change:transform}
+.buddy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgb(0 0 0/.6))}
+.buddy .eye{transition:transform .25s}
+.buddy.walk .eye{transform:translateY(3px)}
+.buddy.walk.up .eye{transform:translateY(-3px)}
+.buddy.walk svg{animation:hop .36s ease-in-out infinite}
+.buddy.walk .l1{animation:leg .36s ease-in-out infinite}
+.buddy.walk .l2{animation:leg .36s ease-in-out infinite reverse}
+.buddy .l1,.buddy .l2{transform-box:fill-box;transform-origin:50% 0}
+@keyframes hop{50%{transform:translateY(-6px) rotate(-4deg)}}
+@keyframes leg{0%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}100%{transform:rotate(18deg)}}
+@media(max-width:900px){.buddy{--s:44px;top:auto;right:0;bottom:calc(14px + var(--lift,0px) + env(safe-area-inset-bottom));transform:translateX(45%) rotate(-12deg);transition:transform .3s,bottom .25s}
+.buddy.walk{transform:translateX(30%) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.buddy{top:auto;right:0;bottom:calc(14px + var(--lift,0px));--s:44px;transform:translateX(45%) rotate(-12deg)}.buddy *{animation:none!important;transition:none!important}}
+@media print{.buddy{display:none}}

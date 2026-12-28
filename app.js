@@ -61,3 +61,21 @@ document.querySelectorAll('.open3d').forEach(b=>b.addEventListener('click',()=>{
   const f=b.closest('figure'),i=document.createElement('iframe');
   i.src=b.dataset.src;i.title='Steward AI 展桌 3D 模型，可拖曳旋轉';i.className='m3d-frame';i.loading='lazy';
   (f.querySelector('.zoom')||f.querySelector('img')).replaceWith(i);b.remove();i.focus()}));
+// ---- scroll buddy: a little figure that follows the page as you scroll (placeholder art for now)
+(()=>{const b=document.createElement('div');b.className='buddy';b.setAttribute('aria-hidden','true');
+b.innerHTML=`<svg viewBox="0 0 64 80"><defs><linearGradient id="bdy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#9a9a9a"/><stop offset=".55" stop-color="#d6d6d6"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient></defs>
+<g class="legs" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"><path class="l1" d="M24 58v14"/><path class="l2" d="M40 58v14"/></g>
+<g class="body"><circle cx="32" cy="34" r="26" fill="url(#bdy)"/><circle cx="32" cy="34" r="26" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<ellipse cx="32" cy="32" rx="14" ry="13" fill="#0b0b0b"/><g class="eye"><circle cx="32" cy="32" r="8" fill="#67f2b8"/><circle cx="32" cy="32" r="3.6" fill="#000"/><circle cx="29.5" cy="29.5" r="1.6" fill="#fff"/></g></g></svg>`;
+document.body.append(b);
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-width:901px)'),bar=document.querySelector('.bar');
+let y=0,goal=0,last=scrollY,idle,raf=0;
+const aim=()=>{const h=b.offsetHeight,m=96,max=document.documentElement.scrollHeight-innerHeight;
+  goal=wide.matches&&!calm.matches?m+(innerHeight-h-m*1.6)*(max>0?scrollY/max:0):0;
+  b.style.setProperty('--lift',bar&&bar.classList.contains('show')?bar.offsetHeight+'px':'0px')};
+const step=()=>{y+=(goal-y)*.14;if(Math.abs(goal-y)<.3)y=goal;b.style.setProperty('--y',y.toFixed(1)+'px');raf=y!==goal?requestAnimationFrame(step):0};
+const go=()=>{aim();if(calm.matches)return;const d=scrollY-last;last=scrollY;
+  if(Math.abs(d)>1){b.classList.add('walk');b.classList.toggle('up',d<0);clearTimeout(idle);idle=setTimeout(()=>b.classList.remove('walk'),180)}
+  if(!raf)raf=requestAnimationFrame(step)};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);wide.addEventListener('change',go);calm.addEventListener('change',go);
+aim();y=goal;b.style.setProperty('--y',y+'px')})();
