@@ -255,6 +255,6 @@ footer{padding-bottom:120px}
 @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.buddy *{animation:none!important;transition:none!important}.rays,.park{animation:none;transition:none}.petal{display:none}.heroeye .iris{animation:none}}
 @media print{.buddy{display:none}}
-.steps{counter-reset:st;margin-top:18px;display:grid;gap:10px}
+.steps{counter-reset:st;list-style:none;padding:0;margin-top:18px;display:grid;gap:10px}
 .steps li{counter-increment:st;display:grid;grid-template-columns:2.4em 1fr}
 .steps li::before{content:counter(st,decimal-leading-zero);color:var(--mint);font-weight:700}
