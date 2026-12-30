@@ -262,3 +262,30 @@ footer{padding-bottom:120px}
 .pick::before{top:0;left:0}
 .pick::after{bottom:0;right:0}
 .pick span{position:absolute;z-index:1;left:calc(var(--s)*-.25 + var(--t)*.354);top:calc(var(--s)*.5 - var(--t)*.854);width:calc(var(--s)*1.5);height:var(--t);transform:rotate(45deg);background:linear-gradient(180deg,#f6e2a0,#c9a24a 55%,#a87b27);box-shadow:0 1px 3px rgb(0 0 0/.45)}
+/* work pages: on wider screens the lead picture sits beside the title, so the first screen shows the work */
+@media(min-width:701px){
+.top.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:clamp(32px,4vw,80px);align-items:center}
+.hero2>.hd{grid-column:1;grid-row:1}
+.hero2>.lm{grid-column:2;grid-row:1;display:block;margin:0;padding:0;max-width:none;width:100%}
+.hero2>dl{grid-column:1/-1;grid-row:2}
+.hero2 h2{font-size:clamp(32px,3.4vw,56px)}
+.hero2>.lm img{max-height:72vh;object-fit:contain}
+.hero2>.fit{max-width:440px;justify-self:center}
+.hero2>.fit img{background:#f7f5ef;padding:6%}
+}
+@media(max-width:700px){.hero2 .hd{display:contents}}
+.qvid{background:#000}
+.qvid video{display:block;width:auto;max-width:100%;max-height:72vh;margin-inline:auto}
+@media(max-width:700px){.qvid video{max-height:70vh}}
+/* 鍋貼: six holiday pictures shown, the other thirteen behind a button */
+.hd6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);margin-top:32px}
+.hd6 img,.more img{aspect-ratio:1;object-fit:cover}
+.more{margin-top:28px}
+.more summary{display:inline-block;min-height:44px;padding:9px 22px;border:1px solid #555;border-radius:99px;color:var(--soft);cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{color:#fff;border-color:#fff}
+.more summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.more[open] summary{margin-bottom:4px}
+@media(max-width:700px){.hd6{grid-template-columns:1fr 1fr}}
+/* text without punctuation: lines break only at the spaces between phrases */
+.work article .top,.work article .say,.work article figcaption,.work article dd{word-break:keep-all;overflow-wrap:anywhere}
