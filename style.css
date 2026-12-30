@@ -287,3 +287,5 @@ footer{padding-bottom:120px}
 .more summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .more[open] summary{margin-bottom:4px}
 @media(max-width:700px){.hd6{grid-template-columns:1fr 1fr}}
+/* text without punctuation: lines break only at the spaces between phrases */
+.work article .top,.work article .say,.work article figcaption,.work article dd{word-break:keep-all;overflow-wrap:anywhere}
