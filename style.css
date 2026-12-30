@@ -255,10 +255,10 @@ footer{padding-bottom:120px}
 @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.buddy *{animation:none!important;transition:none!important}.rays,.park{animation:none;transition:none}.petal{display:none}.heroeye .iris{animation:none}}
 @media print{.buddy{display:none}}
-/* featured works: a small gold ribbon that wraps the picture's top-right corner, its two ends folding behind the edges */
+/* featured works: a small plain gold ribbon (no words) that wraps the picture's top-right corner, its two ends folding behind the edges */
 .tiles a{position:relative}
-.pick{--s:clamp(58px,4.8vw,84px);--t:clamp(16px,1.25vw,21px);--o:5px;position:absolute;z-index:2;top:calc(-1*var(--o));right:calc(-1*var(--o));width:var(--s);height:var(--s);overflow:hidden;pointer-events:none}
+.pick{--s:clamp(40px,3.3vw,58px);--t:clamp(8px,.62vw,11px);--o:3px;position:absolute;z-index:2;top:calc(-1*var(--o));right:calc(-1*var(--o));width:var(--s);height:var(--s);overflow:hidden;pointer-events:none}
 .pick::before,.pick::after{content:"";position:absolute;border:var(--o) solid #6e4c12;border-top-color:transparent;border-right-color:transparent}
 .pick::before{top:0;left:0}
 .pick::after{bottom:0;right:0}
-.pick span{position:absolute;z-index:1;left:calc(var(--s)*-.25 + var(--t)*.354);top:calc(var(--s)*.5 - var(--t)*.854);width:calc(var(--s)*1.5);height:var(--t);display:grid;place-items:center;transform:rotate(45deg);font-size:clamp(10px,.72vw,12px);font-weight:700;line-height:1;letter-spacing:.2em;text-indent:.2em;color:#2a1d02;background:linear-gradient(180deg,#f6e2a0,#c9a24a 55%,#a87b27);box-shadow:0 2px 4px rgb(0 0 0/.45)}
+.pick span{position:absolute;z-index:1;left:calc(var(--s)*-.25 + var(--t)*.354);top:calc(var(--s)*.5 - var(--t)*.854);width:calc(var(--s)*1.5);height:var(--t);transform:rotate(45deg);background:linear-gradient(180deg,#f6e2a0,#c9a24a 55%,#a87b27);box-shadow:0 1px 3px rgb(0 0 0/.45)}
