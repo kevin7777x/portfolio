@@ -328,4 +328,4 @@ footer{padding-bottom:120px}
 @media(min-width:561px){.sub{display:block;position:absolute;left:4.8%;top:41.6%;margin:0;color:#c8c8c8;font-weight:700;font-size:min(2vw,38px);line-height:1.2}}
 
 /* the 嗨 of the cover title: bigger, mint, tilted left */
-.ttl span:first-child{display:inline-block;color:var(--mint);transform:rotate(-20deg) scale(1.35);transform-origin:50% 60%;margin-right:.18em}
+.ttl span:first-child{display:inline-block;color:var(--mint);transform:translateX(.14em) rotate(-20deg) scale(1.35);transform-origin:50% 60%;margin-right:.3em}
