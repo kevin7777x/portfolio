@@ -329,3 +329,15 @@ footer{padding-bottom:120px}
 
 /* the 嗨 of the cover title: bigger, mint, tilted left */
 .ttl span:first-child{display:inline-block;color:var(--mint);transform:translateX(.14em) rotate(-20deg) scale(1.35);transform-origin:50% 60%;margin-right:.3em}
+
+/* MAXEY market analysis (added after the project) */
+.flow .later{border-style:dashed}
+.mkt{display:grid;gap:24px}
+.cmp{width:100%;max-width:760px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid #333}
+.cmp th{color:var(--soft);font-weight:700}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}
+.swot>div{border:1px solid #333;border-radius:14px;padding:14px 16px}
+.swot b{color:var(--mint)}
+.swot p{margin:6px 0 0;line-height:1.6}
+@media(max-width:560px){.cmp{font-size:13px}.cmp th,.cmp td{padding:8px 6px}.swot{grid-template-columns:1fr}}
