@@ -289,3 +289,12 @@ footer{padding-bottom:120px}
 @media(max-width:700px){.hd6{grid-template-columns:1fr 1fr}}
 /* text without punctuation: lines break only at the spaces between phrases */
 .work article .top,.work article .say,.work article figcaption,.work article dd{word-break:keep-all;overflow-wrap:anywhere}
+
+/* My Process: five steps between the cover and the works */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,1.7vw,32px);margin-top:32px;padding:0;list-style:none}
+.steps li{display:block;width:auto;border-top:1px solid var(--line);padding-top:18px}
+.steps .n{display:block;color:var(--mint);font-weight:900;font-size:clamp(28px,2.4vw,40px);line-height:1}
+.steps h3{font-size:clamp(20px,1.6vw,26px);margin-top:12px}
+.steps p{color:var(--soft);line-height:1.6;margin-top:6px}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr;gap:0}.steps li{display:grid;grid-template-columns:40px 1fr;column-gap:12px;padding:18px 0}.steps .n{grid-row:span 2;font-size:28px}.steps h3{margin-top:0;font-size:20px}}
