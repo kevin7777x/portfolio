@@ -1,0 +1,4 @@
+interface:
+  display_name: "自適應 AI 協作"
+  short_description: "用七種協作方法釐清需求、比較方案並驗證交付成果"
+  default_prompt: "請用 $adaptive-agent-workflow 幫我釐清需求並驗證交付成果。"
