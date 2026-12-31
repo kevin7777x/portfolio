@@ -317,3 +317,5 @@ footer{padding-bottom:120px}
 @media(max-width:700px){.dec{grid-template-columns:1fr}.dec figure{max-width:420px}}
 .golink{display:inline-block;margin-top:20px;padding:12px 24px;border-radius:999px;background:var(--mint);color:#000;font-weight:700;text-decoration:none}
 .golink:hover{background:#fff}
+/* showcase hero: the three key lines sit under the title, beside the big visual */
+@media(min-width:701px){.hero2.show>.hd{align-self:end}.hero2.show>dl{grid-column:1;grid-row:2;align-self:start}.hero2.show>.lm{grid-row:1/3}}
