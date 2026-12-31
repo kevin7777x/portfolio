@@ -298,3 +298,28 @@ footer{padding-bottom:120px}
 .steps p{color:var(--soft);line-height:1.6;margin-top:6px}
 @media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.steps{grid-template-columns:1fr;gap:0}.steps li{display:grid;grid-template-columns:40px 1fr;column-gap:12px;padding:18px 0}.steps .n{grid-row:span 2;font-size:28px}.steps h3{margin-top:0;font-size:20px}}
+
+/* work page showcase: step strip, key decisions, ending */
+.flowsec .soft{font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:8px;width:auto;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:15px}
+.flow li span{font-weight:900}
+.flow li.key{border-color:var(--mint);color:var(--text)}
+.flow li.key span{color:var(--mint)}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,72px);align-items:center}
+.dec .dn{color:var(--mint);font-weight:700;margin:0 0 6px}
+.dec .say p b{color:var(--text)}
+.dec .say p{color:var(--soft);line-height:1.7}
+.dec figure img{display:block;width:100%;height:auto}
+.dec figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+.endsec .say p{color:var(--soft);line-height:1.7}
+.endsec .say p b{color:var(--text)}
+@media(max-width:700px){.dec{grid-template-columns:1fr}.dec figure{max-width:420px}}
+.golink{display:inline-block;margin-top:20px;padding:12px 24px;border-radius:999px;background:var(--mint);color:#000;font-weight:700;text-decoration:none}
+.golink:hover{background:#fff}
+/* showcase hero: the three key lines sit under the title, beside the big visual */
+@media(min-width:701px){.hero2.show>.hd{align-self:end}.hero2.show>dl{grid-column:1;grid-row:2;align-self:start}.hero2.show>.lm{grid-row:1/3}}
+.hero2.show>dl{display:grid;grid-template-columns:1fr;gap:12px}
+.hero2.show>dl>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);column-gap:12px}
+.hero2.show>dl dd{margin:0}
+@media(max-width:700px){.hero2.show .qvid video{max-height:50vh}}
