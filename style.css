@@ -289,3 +289,6 @@ footer{padding-bottom:120px}
 @media(max-width:700px){.hd6{grid-template-columns:1fr 1fr}}
 /* text without punctuation: lines break only at the spaces between phrases */
 .work article .top,.work article .say,.work article figcaption,.work article dd{word-break:keep-all;overflow-wrap:anywhere}
+.steps{counter-reset:st;list-style:none;padding:0;margin-top:18px;display:grid;gap:10px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:2.4em 1fr}
+.steps li::before{content:counter(st,decimal-leading-zero);color:var(--mint);font-weight:700}
